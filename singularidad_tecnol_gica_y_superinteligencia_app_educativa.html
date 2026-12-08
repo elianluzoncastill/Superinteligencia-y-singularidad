@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Singularidad Tecnológica y la Superinteligencia | Informe Interactivo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para gráficos científicos dinámicos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Inter y JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#050811',
+                            900: '#0a0f1e',
+                            800: '#11182c',
+                            700: '#1a2440',
+                        },
+                        cyber: {
+                            cyan: '#06b6d4',
+                            violet: '#8b5cf6',
+                            emerald: '#10b981',
+                            amber: '#f59e0b',
+                            rose: '#f43f5e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para estética científica y futurista */
+        body {
+            background-color: #050811;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: rgba(17, 24, 44, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Animación de horizonte de eventos gravitacional */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.92); opacity: 0.7; }
+            50% { transform: scale(1.04); opacity: 0.35; }
+            100% { transform: scale(0.92); opacity: 0.7; }
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .event-horizon-ring {
+            animation: pulse-ring 5s infinite ease-in-out;
+        }
+
+        .event-horizon-orbit {
+            animation: spin-slow 24s linear infinite;
+        }
+
+        /* Personalización de inputs range */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: #1e293b;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #06b6d4;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+            border: 2px solid #ffffff;
+        }
+
+        /* Transiciones suaves de pestañas */
+        .tab-section {
+            display: none;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar estilizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Barra Superior de Navegación -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+                <!-- Identidad del Informe -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-violet-600 to-emerald-500 p-[1px] shadow-lg shadow-cyan-500/20">
+                            <div class="w-full h-full bg-space-950 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Informe Científico</span>
+                                <span class="hidden sm:inline-block text-xs text-slate-400 font-mono">Ed. 2026</span>
+                            </div>
+                            <h1 class="text-base sm:text-lg font-bold text-white tracking-tight leading-tight">
+                                Singularidad Tecnológica & Superinteligencia
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Botón Bibliografía rápida en móvil -->
+                    <button onclick="toggleBibModal(true)" class="md:hidden px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-medium text-cyan-300 border border-slate-700 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                        Fuentes (9)
+                    </button>
+                </div>
+
+                <!-- Navegación por Pestañas -->
+                <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar" aria-label="Secciones del informe">
+                    <button onclick="switchTab('fundamentos')" id="nav-fundamentos" class="nav-btn active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm">
+                        1. Fundamentos & Simulador
+                    </button>
+                    <button onclick="switchTab('historia')" id="nav-historia" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+                        2. Línea de Tiempo
+                    </button>
+                    <button onclick="switchTab('taxonomia')" id="nav-taxonomia" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+                        3. Taxonomía IA
+                    </button>
+                    <button onclick="switchTab('debate')" id="nav-debate" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+                        4. Debate Nov 2026
+                    </button>
+                    <button onclick="switchTab('etica')" id="nav-etica" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+                        5. Ética & Quiz
+                    </button>
+                    <button onclick="toggleBibModal(true)" class="hidden md:flex whitespace-nowrap ml-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/30 items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                        Fuentes
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 1: FUNDAMENTOS Y SIMULADOR DE AUTOMEJORA RECURSIVA            -->
+        <!-- ===================================================================== -->
+        <section id="tab-fundamentos" class="tab-section active space-y-8">
+            <!-- Encabezado y Analogía Gravitacional -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Columna Izquierda: Definición Conceptual -->
+                <div class="lg:col-span-7 glass-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-mono mb-4">
+                            <span>01. DEFINICIÓN Y FUNDAMENTOS CONCEPTUALES</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-4">
+                            El Horizonte de Eventos del Progreso Tecnológico
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed mb-4 text-sm sm:text-base">
+                            En la ciencia de la computación, la filosofía de la tecnología y la prospectiva científica, la <strong class="text-cyan-300 font-semibold">Singularidad Tecnológica</strong> designa el punto hipotético en el desarrollo civilizatorio donde el crecimiento tecnológico se vuelve <span class="text-white font-medium underline decoration-cyan-500/60 underline-offset-4">incontrolable e irreversible</span>, desencadenando transformaciones impredecibles en la sociedad humana.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                            El concepto adopta su nombre por analogía directa con las <strong class="text-violet-300 font-semibold">singularidades gravitacionales de la física relativista</strong> (Vinge, 1993): regiones del espacio-tiempo donde la densidad tiende al infinito y las leyes físicas conocidas dejan de ser válidas para predecir el comportamiento del sistema más allá del horizonte de eventos.
+                        </p>
+                    </div>
+
+                    <!-- Comparativa Biológica vs Electrónica -->
+                    <div class="mt-6 pt-6 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-space-900/90 border border-slate-800 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono text-slate-400 uppercase">Transmisión Sináptica Humana</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">~100 Hz</span>
+                            </div>
+                            <p class="text-sm text-slate-300">Limitada por la bioquímica neuronal y siglos de evolución cultural lenta.</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-cyan-950/60 to-violet-950/60 border border-cyan-500/30 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono text-cyan-300 uppercase">Velocidad Electrónica (ASI)</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">Millones × más rápida</span>
+                            </div>
+                            <p class="text-sm text-cyan-100">Capaz de acumular en <strong>días o semanas</strong> el equivalente a <strong>milenios</strong> de progreso intelectual humano (Bostrom, 2014).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Visualización SVG Gravitacional + Cita de I.J. Good -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <!-- Representación Visual Analogía Gravitacional -->
+                    <div class="glass-panel rounded-2xl p-6 flex flex-col items-center justify-center relative overflow-hidden min-h-[230px]">
+                        <div class="relative w-44 h-44 flex items-center justify-center">
+                            <!-- Anillos orbitales -->
+                            <div class="absolute inset-0 rounded-full border border-dashed border-violet-500/40 event-horizon-orbit"></div>
+                            <div class="absolute inset-4 rounded-full border border-cyan-400/40 event-horizon-ring"></div>
+                            <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-violet-600/30 to-cyan-500/30 blur-md"></div>
+                            <!-- Núcleo Singularidad -->
+                            <div class="relative z-10 w-20 h-20 rounded-full bg-space-950 border-2 border-cyan-400 shadow-[0_0_35px_rgba(6,182,212,0.65)] flex flex-col items-center justify-center text-center p-1">
+                                <span class="text-[10px] font-mono text-cyan-300 uppercase tracking-tighter">Horizonte</span>
+                                <span class="text-xs font-bold text-white">t = S</span>
+                            </div>
+                        </div>
+                        <p class="text-center text-xs text-slate-400 mt-3 max-w-xs">
+                            <strong class="text-slate-200">Analogía de Vinge (1993):</strong> Al cruzar el umbral de la automejora recursiva, nuestros modelos predictivos previos colapsan.
+                        </p>
+                    </div>
+
+                    <!-- Cita Destacada de Irving John Good (1966) -->
+                    <blockquote class="glass-panel rounded-2xl p-6 border-l-4 border-l-emerald-400 bg-gradient-to-r from-emerald-950/20 to-transparent flex-grow flex flex-col justify-center">
+                        <div class="flex items-center gap-2 text-emerald-400 text-xs font-mono uppercase mb-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                            <span>Hipótesis de la Explosión de Inteligencia</span>
+                        </div>
+                        <p class="text-slate-200 italic text-sm leading-relaxed mb-3">
+                            «Definamos una máquina ultrainteligente como una máquina que puede superar con creces todas las actividades intelectuales de cualquier hombre, por muy inteligente que sea. Dado que el diseño de máquinas es una de estas actividades intelectuales, una máquina ultrainteligente podría diseñar máquinas aún mejores; entonces habría incuestionablemente una <strong class="text-emerald-300 not-italic">"explosión de inteligencia"</strong>, y la inteligencia del hombre quedaría muy atrás.»
+                        </p>
+                        <footer class="text-xs font-mono text-slate-400">
+                            — Irving John Good, <cite class="text-slate-300">Speculations Concerning the First Ultraintelligent Machine</cite> (1966)
+                        </footer>
+                    </blockquote>
+                </div>
+            </div>
+
+            <!-- SIMULADOR INTERACTIVO DE AUTOMEJORA RECURSIVA -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-cyan-500/25 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 text-xs font-mono mb-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                            LABORATORIO INTERACTIVO DE DINÁMICA RECURSIVA
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">
+                            Simulador de Automejora Recursiva («Explosión de Inteligencia»)
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-1">
+                            Ajusta la capacidad cognitiva inicial, la tasa de optimización recursiva y los cuellos de botella físicos/energéticos para observar cómo el sistema transita de una curva lineal a un despegue vertical.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="applyPreset('lineal')" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                            Escenario: Ingeniería Humana
+                        </button>
+                        <button onclick="applyPreset('cuello')" class="px-3 py-2 rounded-xl text-xs font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition">
+                            Escenario: Límites Físicos
+                        </button>
+                        <button onclick="applyPreset('singularidad')" class="px-3 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-cyan-600 to-violet-600 hover:from-cyan-500 hover:to-violet-500 text-white shadow-lg shadow-cyan-500/20 transition">
+                            Escenario: Explosión ASI
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6 items-center">
+                    <!-- Controles del Simulador -->
+                    <div class="lg:col-span-4 space-y-5 bg-space-900/80 p-5 rounded-2xl border border-slate-800">
+                        <!-- Control 1: Capacidad Inicial -->
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-2">
+                                <label for="slider-init" class="text-slate-300">Capacidad Cognitiva Inicial (AGI)</label>
+                                <span id="val-init" class="text-cyan-400 font-bold">1.0x Humano</span>
+                            </div>
+                            <input type="range" id="slider-init" min="0.5" max="3.0" step="0.1" value="1.0" class="w-full">
+                            <p class="text-[11px] text-slate-500 mt-1">Nivel base de competencia en diseño algorítmico y arquitectura.</p>
+                        </div>
+
+                        <!-- Control 2: Tasa de Automejora Recursiva -->
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-2">
+                                <label for="slider-rate" class="text-slate-300">Eficiencia de Ciclo Recursivo</label>
+                                <span id="val-rate" class="text-violet-400 font-bold">38% / ciclo</span>
+                            </div>
+                            <input type="range" id="slider-rate" min="5" max="65" step="1" value="38" class="w-full">
+                            <p class="text-[11px] text-slate-500 mt-1">Porcentaje de ganancia intelectual cuando la IA reescribe su código y hardware.</p>
+                        </div>
+
+                        <!-- Control 3: Restricciones Físicas y Energéticas -->
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-2">
+                                <label for="slider-limit" class="text-slate-300">Fricción Física / Energética</label>
+                                <span id="val-limit" class="text-emerald-400 font-bold">Baja (15%)</span>
+                            </div>
+                            <input type="range" id="slider-limit" min="0" max="90" step="5" value="15" class="w-full">
+                            <p class="text-[11px] text-slate-500 mt-1">Cuellos de botella en semiconductores, energía eléctrica y datos (Sec. 4).</p>
+                        </div>
+
+                        <!-- Indicadores de Salida en Tiempo Real -->
+                        <div class="pt-4 border-t border-slate-800 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400">Estado del Sistema:</span>
+                                <span id="sim-status" class="font-mono font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">
+                                    DESPEGUE EXPONENCIAL
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400">Duración Ciclo N° 10:</span>
+                                <span id="sim-cycle-time" class="font-mono text-white font-semibold">4.2 horas</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400">Equivalencia Progreso Humano:</span>
+                                <span id="sim-millennia" class="font-mono text-emerald-400 font-semibold">~3,400 años / semana</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico Dinámico Chart.js -->
+                    <div class="lg:col-span-8 flex flex-col">
+                        <div class="relative w-full h-[320px] sm:h-[360px] bg-space-950/70 rounded-2xl p-4 border border-slate-800/90">
+                            <canvas id="singularityChart"></canvas>
+                        </div>
+                        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-1">
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> Capacidad IA Recursiva</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-500 inline-block"></span> Progreso Lineal Tradicional</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-violet-300">Umbral ASI = 100× Inteligencia Humana Colectiva</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 2: LÍNEA DE TIEMPO INTERACTIVA (1957–2045)                    -->
+        <!-- ===================================================================== -->
+        <section id="tab-historia" class="tab-section space-y-6">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono mb-3">
+                    <span>02. EVOLUCIÓN HISTÓRICA DE LA TEORÍA</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    De las Matemáticas de mediados del Siglo XX al Debate de 2026
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">
+                    Aunque suele asociarse con las redes neuronales contemporáneas, los fundamentos teóricos de la Singularidad se gestaron hace casi siete décadas. Selecciona cada hito cronológico para explorar sus aportaciones y referencias.
+                </p>
+
+                <!-- Selector Horizontal de Hitos -->
+                <div class="mt-8 relative">
+                    <div class="hidden md:block absolute top-6 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-500/40 via-violet-500/40 to-emerald-500/40"></div>
+                    <div id="timeline-nodes" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 relative z-10">
+                        <!-- Generado dinámicamente por JS -->
+                    </div>
+                </div>
+
+                <!-- Panel Detallado del Hito Seleccionado -->
+                <div id="timeline-detail-card" class="mt-8 bg-space-900/90 border border-slate-700/80 rounded-2xl p-6 sm:p-8 transition-all">
+                    <!-- Contenido inyectado dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 3: TAXONOMÍA COMPARATIVA DE LA IA (ANI vs. AGI vs. ASI)       -->
+        <!-- ===================================================================== -->
+        <section id="tab-taxonomia" class="tab-section space-y-6">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-mono mb-3">
+                            <span>03. NIVELES DE DESARROLLO DE LA INTELIGENCIA ARTIFICIAL</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                            Taxonomía Científica: ANI, AGI y ASI
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">
+                            Para evaluar con rigor si la humanidad ha cruzado el umbral de la Singularidad, los investigadores distinguen tres categorías fundamentales (Bostrom, 2014; Rework, 2026).
+                        </p>
+                    </div>
+                    <!-- Selector de Nivel para Comparación Detallada -->
+                    <div class="inline-flex p-1 rounded-xl bg-space-950 border border-slate-800 self-start">
+                        <button onclick="selectTaxoLevel('ani')" id="btn-taxo-ani" class="taxo-filter px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">ANI</button>
+                        <button onclick="selectTaxoLevel('agi')" id="btn-taxo-agi" class="taxo-filter px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white">AGI</button>
+                        <button onclick="selectTaxoLevel('asi')" id="btn-taxo-asi" class="taxo-filter px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white">ASI</button>
+                    </div>
+                </div>
+
+                <!-- Tarjetas Comparativas de las 3 Categorías -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Tarjeta 1: ANI -->
+                    <div id="card-ani" onclick="selectTaxoLevel('ani')" class="cursor-pointer rounded-2xl p-6 bg-space-900/90 border-2 border-cyan-500/60 shadow-lg shadow-cyan-500/10 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300">NIVEL 1 • PRESENTE</span>
+                                <span class="text-xs font-mono text-slate-400">Dominio Acotado</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Inteligencia Artificial Estrecha (ANI)</h3>
+                            <p class="text-xs font-mono text-cyan-400 mb-4">Artificial Narrow Intelligence</p>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                                Sistemas diseñados y entrenados para ejecutar tareas específicas o dominios acotados. Aunque superan a los seres humanos en métricas puntuales, <strong>carecen de comprensión general del mundo</strong> o transferencia autónoma de contexto.
+                            </p>
+                            <div class="space-y-2 mb-5">
+                                <div class="text-xs font-mono text-slate-400 uppercase">Dominios y Ejemplos:</div>
+                                <ul class="text-xs text-slate-300 space-y-1.5">
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Procesamiento de lenguaje natural (LLMs)</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Diagnóstico médico por imagen</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Conducción autónoma y visión artificial</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Resolución de problemas matemáticos concretos</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-400">Flexibilidad Cognitiva</span>
+                                <span class="text-cyan-300 font-mono">Especializada (15%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-cyan-400 w-[15%]"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: AGI -->
+                    <div id="card-agi" onclick="selectTaxoLevel('agi')" class="cursor-pointer rounded-2xl p-6 bg-space-900/90 border border-slate-800 hover:border-violet-500/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-violet-500/20 text-violet-300">NIVEL 2 • UMBRAL CRÍTICO</span>
+                                <span class="text-xs font-mono text-slate-400">Paridad Humana</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Inteligencia Artificial General (AGI)</h3>
+                            <p class="text-xs font-mono text-violet-400 mb-4">Artificial General Intelligence</p>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                                Sistemas capaces de igualar o superar la <strong>flexibilidad cognitiva humana</strong> en la gran mayoría de las tareas intelectuales, transfiriendo aprendizaje entre dominios dispares y razonando con plena autonomía.
+                            </p>
+                            <div class="space-y-2 mb-5">
+                                <div class="text-xs font-mono text-slate-400 uppercase">Capacidades Clave:</div>
+                                <ul class="text-xs text-slate-300 space-y-1.5">
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Transferencia de aprendizaje interdisciplinario</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Razonamiento abstracto y planificación autónoma</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Capacidad de analizar y reescribir su propio código</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Proyección Kurzweil: ~2029 (en debate actual)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-400">Flexibilidad Cognitiva</span>
+                                <span class="text-violet-300 font-mono">Nivel Humano (55%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-violet-400 w-[55%]"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3: ASI -->
+                    <div id="card-asi" onclick="selectTaxoLevel('asi')" class="cursor-pointer rounded-2xl p-6 bg-space-900/90 border border-slate-800 hover:border-emerald-500/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300">NIVEL 3 • POST-SINGULARIDAD</span>
+                                <span class="text-xs font-mono text-slate-400">Trascendencia</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Superinteligencia Artificial (ASI)</h3>
+                            <p class="text-xs font-mono text-emerald-400 mb-4">Artificial Superintelligence</p>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                                Nivel posterior a la AGI en el que la máquina <strong>supera de manera abrumadora la capacidad intelectual colectiva de toda la humanidad</strong> en ciencia, estrategia, ingeniería, creatividad y habilidades sociales (Bostrom, 2014).
+                            </p>
+                            <div class="space-y-2 mb-5">
+                                <div class="text-xs font-mono text-slate-400 uppercase">Atributos Distintivos:</div>
+                                <ul class="text-xs text-slate-300 space-y-1.5">
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Automejora recursiva de hardware y software</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Procesamiento millones de veces más veloz</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Descubrimiento científico acelerado masivo</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Proyección Kurzweil: ~2045</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-400">Flexibilidad Cognitiva</span>
+                                <span class="text-emerald-300 font-mono">Exponencial (100%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyan-400 via-violet-400 to-emerald-400 w-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Dinámico de Diagnóstico Taxonómico -->
+                <div id="taxo-deep-dive" class="mt-6 bg-gradient-to-r from-space-900 via-space-800 to-space-900 border border-slate-700/80 rounded-2xl p-5 sm:p-6">
+                    <!-- Inyectado por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 4: ARENA DEL DEBATE ACTUAL (NOVIEMBRE 2026)                   -->
+        <!-- ===================================================================== -->
+        <section id="tab-debate" class="tab-section space-y-6">
+            <!-- Banner de Controversia Noviembre 2026 -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-violet-500/30 relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-mono mb-3">
+                    <span>04. CONTROVERSIA INTERNACIONAL • FINALES DE NOVIEMBRE DE 2026</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
+                    ¿Ha llegado ya la Singularidad Tecnológica?
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-4xl">
+                    A finales de noviembre de 2026, <strong class="text-white">Elon Musk</strong> (CEO de Tesla, SpaceX y fundador de xAI) desató un intenso debate global tras afirmar en su red social X: <span class="text-cyan-300 font-semibold italic">«La superinteligencia inequívoca ha llegado. Bienvenidos a la Singularidad»</span> (Pollock, 2026; ArtiLearn, 2026). Estas declaraciones siguieron a informes sobre modelos avanzados que asistieron en propuestas de demostración para la <strong class="text-violet-300">Hipótesis de Riemann</strong>, conjeturas de <strong class="text-violet-300">Paul Erdős</strong> y generación automatizada de código de entrenamiento.
+                </p>
+
+                <!-- Enfrentamiento Directo de Citas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+                    <!-- Postura Impulsora -->
+                    <div class="bg-cyan-950/30 border border-cyan-500/35 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono uppercase px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 font-bold">Postura Tecnovisionaria</span>
+                            <span class="text-xs text-slate-400 font-mono">Nov 2026 • Red Social X</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">Elon Musk (xAI, Tesla, SpaceX)</h3>
+                        <p class="text-xs text-slate-400 mb-3">Postura dual: advierte riesgos existenciales pero acelera modelos de frontera.</p>
+                        <blockquote class="text-sm text-cyan-100 italic border-l-2 border-cyan-400 pl-3 py-1 bg-cyan-950/40 rounded-r-lg">
+                            «La superinteligencia inequívoca ha llegado. Bienvenidos a la Singularidad.»
+                        </blockquote>
+                    </div>
+
+                    <!-- Postura Escéptica Académica -->
+                    <div class="bg-amber-950/25 border border-amber-500/35 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono uppercase px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-bold">Consenso Científico Cauteloso</span>
+                            <span class="text-xs text-slate-400 font-mono">Seguridad de la IA</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">Roman Yampolskiy & Comunidad Académica</h3>
+                        <p class="text-xs text-slate-400 mb-3">Distingue entre aceleración tecnológica y verdadera autonomía recursiva.</p>
+                        <blockquote class="text-sm text-amber-100 italic border-l-2 border-amber-400 pl-3 py-1 bg-amber-950/40 rounded-r-lg">
+                            «El progreso rápido en sí mismo no es la singularidad.»
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparador Interactivo Punto por Punto (3 Argumentos vs 3 Objeciones) -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Contraste Analítico: 3 Ejes del Debate</h3>
+                        <p class="text-xs sm:text-sm text-slate-400">Explora cada eje temático para confrontar los argumentos a favor de la inminencia frente a las objeciones científicas.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="setDebateView('ambos')" id="view-ambos" class="debate-view-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-violet-500/25 text-violet-200 border border-violet-500/40">Vista Dual</button>
+                        <button onclick="setDebateView('favor')" id="view-favor" class="debate-view-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Solo A Favor</button>
+                        <button onclick="setDebateView('contra')" id="view-contra" class="debate-view-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Solo Objeciones</button>
+                    </div>
+                </div>
+
+                <div class="space-y-5" id="debate-axes-container">
+                    <!-- Eje 1 -->
+                    <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+                        <div class="text-xs font-mono text-violet-400 uppercase tracking-wider mb-3">EJE 01 • DISEÑO DE SOFTWARE Y HARDWARE</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 debate-grid">
+                            <div class="col-favor bg-cyan-950/25 border border-cyan-500/25 rounded-xl p-4">
+                                <div class="flex items-center gap-2 text-cyan-300 font-semibold text-sm mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                    Asistencia en el Autodesarrollo
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    Los laboratorios de vanguardia ya emplean modelos de IA para escribir, depurar y optimizar gran parte del código y los conjuntos de datos sintéticos utilizados para entrenar a sus sucesores, iniciando un ciclo temprano de retroalimentación (ArtiLearn, 2026).
+                                </p>
+                            </div>
+                            <div class="col-contra bg-amber-950/20 border border-amber-500/25 rounded-xl p-4">
+                                <div class="flex items-center gap-2 text-amber-300 font-semibold text-sm mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    Ausencia de Autonomía Recursiva Plena
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    Los modelos actuales siguen dependiendo de infraestructuras físicas, suministro energético, definición de objetivos y supervisión humana; no pueden rediseñar de forma independiente su propia arquitectura de hardware ni operar fuera de los límites impuestos por sus desarrolladores.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eje 2 -->
+                    <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+                        <div class="text-xs font-mono text-violet-400 uppercase tracking-wider mb-3">EJE 02 • DESCUBRIMIENTO MATEMÁTICO Y VERIFICACIÓN</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 debate-grid">
+                            <div class="col-favor bg-cyan-950/25 border border-cyan-500/25 rounded-xl p-4">
+                                <div class="flex items-center gap-2 text-cyan-300 font-semibold text-sm mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                    Aceleración Científica Sin Precedentes
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    La capacidad de los sistemas actuales para explorar espacios de hipótesis en matemáticas complejas (Hipótesis de Riemann, conjeturas de Erdős), biología estructural y ciencia de materiales comprime tiempos de investigación que anteriormente requerían décadas.
+                                </p>
+                            </div>
+                            <div class="col-contra bg-amber-950/20 border border-amber-500/25 rounded-xl p-4">
+                                <div class="flex items-center gap-2 text-amber-300 font-semibold text-sm mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    Limitaciones de Razonamiento y Verificación
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    Las soluciones matemáticas o científicas propuestas por sistemas de IA aún requieren revisión humana rigurosa debido a la persistencia de errores lógicos o alucinaciones estadísticamente plausibles (ArtiLearn, 2026).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eje 3 -->
+                    <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+                        <div class="text-xs font-mono text-violet-400 uppercase tracking-wider mb-3">EJE 03 • ESCALADO COMPUTACIONAL VS. LÍMITES MATERIALES</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 debate-grid">
+                            <div class="col-favor bg-cyan-950/25 border border-cyan-500/25 rounded-xl p-4">
+                                <div class="flex items-center gap-2 text-cyan-300 font-semibold text-sm mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                    Crecimiento Exponencial del Cómputo
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    La expansión masiva de centros de datos y clústeres de procesamiento especializado sostiene curvas de escalado que desafían las predicciones lineales tradicionales (Kurzweil, 2005).
+                                </p>
+                            </div>
+                            <div class="col-contra bg-amber-950/20 border border-amber-500/25 rounded-xl p-4">
+                                <div class="flex items-center gap-2 text-amber-300 font-semibold text-sm mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    Cuellos de Botella Físicos y Económicos
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    El escalado infinito enfrenta restricciones reales en disponibilidad de energía eléctrica, fabricación de semiconductores y rendimientos decrecientes en los datos de entrenamiento.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 5: IMPLICACIONES ÉTICAS Y CUESTIONARIO DE AUTOEVALUACIÓN      -->
+        <!-- ===================================================================== -->
+        <section id="tab-etica" class="tab-section space-y-8">
+            <!-- Explorador de los 3 Desafíos Críticos -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono mb-3">
+                    <span>05. IMPLICACIONES ÉTICAS, SOCIALES Y DE SEGURIDAD</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+                    Desafíos Críticos en el Tránsito hacia la Superinteligencia
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mb-6 max-w-3xl">
+                    Independientemente de si el horizonte temporal exacto se sitúa en el presente inmediato o en las próximas décadas, el desarrollo de sistemas cercanos a la ASI exige abordar tres frentes prioritarios (Bostrom, 2014; Rosario Rodríguez, 2026).
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Desafío 1 -->
+                    <div class="bg-space-900/90 border border-slate-800 hover:border-violet-500/50 rounded-2xl p-6 glass-card-hover">
+                        <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400 mb-4">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                        </div>
+                        <span class="text-xs font-mono text-violet-400">DESAFÍO 01 • BOSTROM (2014)</span>
+                        <h3 class="text-lg font-bold text-white mt-1 mb-2">El Problema de la Alineación (Alignment Problem)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Garantizar que los objetivos instrumentales y finales de una inteligencia inmensamente superior permanezcan alineados de forma robusta con los valores éticos, los derechos humanos y la supervivencia de nuestra especie.
+                        </p>
+                    </div>
+
+                    <!-- Desafío 2 -->
+                    <div class="bg-space-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 glass-card-hover">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                        </div>
+                        <span class="text-xs font-mono text-cyan-400">DESAFÍO 02 • POLLOCK (2026)</span>
+                        <h3 class="text-lg font-bold text-white mt-1 mb-2">Ciberseguridad y Estabilidad Geopolítica</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            La automatización del descubrimiento de vulnerabilidades informáticas críticas y el uso dual de capacidades cognitivas avanzadas incrementan el riesgo de incidentes cibernéticos a gran escala y asimetrías estratégicas.
+                        </p>
+                    </div>
+
+                    <!-- Desafío 3 -->
+                    <div class="bg-space-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 glass-card-hover">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        </div>
+                        <span class="text-xs font-mono text-emerald-400">DESAFÍO 03 • ROSARIO RODRÍGUEZ (2026)</span>
+                        <h3 class="text-lg font-bold text-white mt-1 mb-2">Transformación Económica y Laboral</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            La automatización cognitiva profunda exige replantear los sistemas educativos, los mecanismos de distribución de la riqueza y la gobernanza global ante un escenario donde el trabajo intelectual humano deja de ser el único motor productivo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CUESTIONARIO DE AUTOEVALUACIÓN INTERACTIVO (5 PREGUNTAS) -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-cyan-500/25">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-cyan-400 uppercase">Evaluación de Comprensión Científica</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">
+                            Cuestionario Interactivo sobre el Informe (5 Preguntas)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-progress-badge" class="px-3 py-1 rounded-full bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">
+                            Respondidas: 0 / 5
+                        </span>
+                        <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-cyan-300 border border-slate-700 transition">
+                            Reiniciar Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="mt-6 space-y-6">
+                    <!-- Preguntas renderizadas dinámicamente por JS -->
+                </div>
+
+                <!-- Resultado Final del Quiz -->
+                <div id="quiz-result-box" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-r from-cyan-950/60 via-violet-950/60 to-emerald-950/60 border border-cyan-500/40 text-center">
+                    <h4 id="quiz-score-title" class="text-2xl font-extrabold text-white mb-2"></h4>
+                    <p id="quiz-score-desc" class="text-sm text-slate-300 max-w-xl mx-auto mb-4"></p>
+                    <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-space-950 font-bold text-xs uppercase tracking-wider transition">
+                        Volver a Intentar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página con Acceso Directo a las 9 Fuentes -->
+    <footer class="border-t border-slate-800/80 bg-space-950/90 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                <p class="font-medium text-slate-300">Informe de Investigación Científica y Tecnológica: La Singularidad Tecnológica y el Advenimiento de la Superinteligencia</p>
+                <p class="mt-0.5">Aplicación educativa interactiva basada íntegramente en el documento de investigación (Págs. 1–5).</p>
+            </div>
+            <button onclick="toggleBibModal(true)" class="px-4 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-medium transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                Ver las 9 Fuentes Bibliográficas
+            </button>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE FUENTES DE INFORMACIÓN Y REFERENCIAS BIBLIOGRÁFICAS (9)      -->
+    <!-- ===================================================================== -->
+    <div id="bib-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-panel bg-space-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between p-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-mono text-violet-400 uppercase">Sección 7 del Informe</span>
+                    <h3 class="text-lg sm:text-xl font-bold text-white">Fuentes de Información y Referencias Bibliográficas</h3>
+                </div>
+                <button onclick="toggleBibModal(false)" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-300">
+                <div class="p-3.5 rounded-xl bg-space-950/80 border border-slate-800">
+                    <strong class="text-cyan-300">1. ArtiLearn.</strong> (2026, 30 de noviembre). <em>Elon Musk dice que ya llegó la singularidad: qué es y si tiene razón.</em> <span class="text-slate-400 break-all">https://artilearn.com/noticias/elon-musk-singularidad-que-es-explicado</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-space-950/80 border border-slate-800">
+                    <strong class="text-cyan-300">2. Bostrom, N.</strong> (2014). <em>Superintelligence: Paths, Dangers, Strategies.</em> Oxford University Press. (Edición en español: <em>Superinteligencia: caminos, peligros, estrategias</em>, Teell Editorial, 2016).
+                </div>
+                <div class="p-3.5 rounded-xl bg-space-950/80 border border-slate-800">
+                    <strong class="text-cyan-300">3. Good, I. J.</strong> (1966). <em>Speculations Concerning the First Ultraintelligent Machine.</em> En F. L. Alt & M. Rubinoff (Eds.), <em>Advances in Computers</em> (Vol. 6, pp. 31-88). Academic Press.
+                </div>
+                <div class="p-3.5 rounded-xl bg-space-950/80 border border-slate-800">
+                    <strong class="text-cyan-300">4. Kurzweil, R.</strong> (2005). <em>The Singularity Is Near: When Humans Transcend Biology.</em> Viking Penguin. (Continuación: <em>The Singularity Is Nearer</em>, 2024).
+                </div>
+                <div class="p-3.5 rounded-xl bg-space-950/80 border border-slate-800">
+                    <strong class="text-cyan-300">5. Pollock, D.</strong> (2026, 4 de diciembre). <em>¿Nos estamos acercando a la singularidad de la IA? Musk reafirma su llegada.</em> BeInCrypto. <span class="text-slate-400 break-all">https://es.beincrypto.com/nos-dirigimos-hacia-la-singularidad-de-la-ia/</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-space-950/80 border border-slate-800">
+                    <strong class="text-cyan-300">6. Rework.</strong> (2026, 20 de julio). <em>¿Qué es la Singularidad Tecnológica? Biblioteca de Términos de IA.</em> <span class="text-slate-400 break-all">https://resources.rework.com/es/libraries/ai-terms/what-is-the-technological-singularity</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-space-950/80 border border-slate-800">
+                    <strong class="text-cyan-300">7. Rosario Rodríguez, A.</strong> (2026, 9 de enero). <em>La Inteligencia Artificial y la Singularidad Tecnológica.</em> <span class="text-slate-400 break-all">https://dradamrosario.com/2026/01/09/la-inteligencia-artificial-y-la-singularidad-tecnologica/</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-space-950/80 border border-slate-800">
+                    <strong class="text-cyan-300">8. Ulam, S.</strong> (1958). <em>Tribute to John von Neumann.</em> Bulletin of the American Mathematical Society, 64(3, Parte 2), 1-49.
+                </div>
+                <div class="p-3.5 rounded-xl bg-space-950/80 border border-slate-800">
+                    <strong class="text-cyan-300">9. Vinge, V.</strong> (1993). <em>The Coming Technological Singularity: How to Survive in the Post-Human Era.</em> VISION-21 Symposium, NASA Lewis Research Center y Ohio Aerospace Institute.
+                </div>
+            </div>
+            <div class="p-4 border-t border-slate-800 flex justify-end">
+                <button onclick="toggleBibModal(false)" class="px-4 py-2 rounded-xl bg-cyan-500 text-space-950 font-semibold text-xs">Cerrar Referencias</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA INTERACTIVA DE LA APLICACIÓN                                   -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. NAVEGACIÓN POR PESTAÑAS
+        // ---------------------------------------------------------------------
+        function switchTab(tabId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.tab-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // Mostrar sección seleccionada
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.add('active');
+
+            // Actualizar estilos de los botones de navegación
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40', 'shadow-sm');
+                btn.classList.add('text-slate-400', 'border-transparent');
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-400', 'border-transparent');
+            }
+        }
+
+        // Modal Bibliográfico
+        function toggleBibModal(show) {
+            const modal = document.getElementById('bib-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. SIMULADOR DE AUTOMEJORA RECURSIVA (CHART.JS)
+        // ---------------------------------------------------------------------
+        let singularityChart = null;
+
+        function initSimulator() {
+            const ctx = document.getElementById('singularityChart').getContext('2d');
+            
+            singularityChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: 'Capacidad Cognitiva IA (Múltiplo Humano)',
+                            data: [],
+                            borderColor: '#06b6d4',
+                            backgroundColor: 'rgba(6, 182, 212, 0.16)',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#8b5cf6',
+                            pointBorderColor: '#ffffff',
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            fill: true,
+                            tension: 0.35
+                        },
+                        {
+                            label: 'Progreso Lineal Convencional',
+                            data: [],
+                            borderColor: '#64748b',
+                            borderDash: [6, 6],
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            fill: false,
+                            tension: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            titleColor: '#38bdf8',
+                            bodyColor: '#e2e8f0',
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.y.toLocaleString('es-ES')}×`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(148, 163, 184, 0.08)' },
+                            ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(148, 163, 184, 0.08)' },
+                            ticks: {
+                                color: '#94a3b8',
+                                font: { family: 'JetBrains Mono', size: 11 },
+                                callback: value => value + '×'
+                            },
+                            suggestedMax: 120
+                        }
+                    }
+                }
+            });
+
+            // Eventos en sliders
+            ['slider-init', 'slider-rate', 'slider-limit'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateSimulator);
+            });
+
+            updateSimulator();
+        }
+
+        function updateSimulator() {
+            const initCap = parseFloat(document.getElementById('slider-init').value);
+            const ratePct = parseFloat(document.getElementById('slider-rate').value);
+            const frictionPct = parseFloat(document.getElementById('slider-limit').value);
+
+            // Actualizar etiquetas visuales
+            document.getElementById('val-init').textContent = `${initCap.toFixed(1)}× Humano`;
+            document.getElementById('val-rate').textContent = `${ratePct}% / ciclo`;
+            
+            let frictionLabel = 'Baja';
+            if (frictionPct >= 60) frictionLabel = 'Severa';
+            else if (frictionPct >= 30) frictionLabel = 'Moderada';
+            document.getElementById('val-limit').textContent = `${frictionLabel} (${frictionPct}%)`;
+
+            // Calcular 12 generaciones recursivas
+            const generations = 12;
+            const labels = [];
+            const recursiveData = [];
+            const linearData = [];
+
+            let currentIQ = initCap;
+            const effectiveGrowth = ratePct / 100;
+            const frictionFactor = frictionPct / 100;
+            // Techo asintótico si existen cuellos de botella físicos altos
+            const physicalCeiling = frictionFactor > 0.05 ? (150 / Math.pow(frictionFactor, 1.35)) : 10000;
+
+            for (let i = 0; i <= generations; i++) {
+                labels.push(`Gen ${i}`);
+                recursiveData.push(Number(currentIQ.toFixed(1)));
+                linearData.push(Number((initCap + i * 1.8).toFixed(1)));
+
+                // Modelo logístico-recursivo: crecimiento acelerado amortiguado por fricción física
+                const rawGain = currentIQ * effectiveGrowth * (1 + (i * 0.08));
+                const damping = 1 - Math.min(0.96, (currentIQ / physicalCeiling));
+                currentIQ += Math.max(0.2, rawGain * damping);
+            }
+
+            // Actualizar gráfico
+            singularityChart.data.labels = labels;
+            singularityChart.data.datasets[0].data = recursiveData;
+            singularityChart.data.datasets[1].data = linearData;
+            singularityChart.update();
+
+            // Calcular métricas derivadas (ciclo temporal y equivalencia en milenios)
+            const finalIQ = recursiveData[generations];
+            const statusEl = document.getElementById('sim-status');
+            const cycleTimeEl = document.getElementById('sim-cycle-time');
+            const millenniaEl = document.getElementById('sim-millennia');
+
+            if (finalIQ >= 100 && frictionPct < 45) {
+                statusEl.textContent = 'EXPLOSIÓN ASI ALCANZADA';
+                statusEl.className = 'font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+                cycleTimeEl.textContent = '14 minutos (electrónico)';
+                millenniaEl.textContent = `~${Math.round(finalIQ * 28).toLocaleString('es-ES')} años / semana`;
+            } else if (finalIQ >= 25) {
+                statusEl.textContent = 'ACELERACIÓN AMORTIGUADA';
+                statusEl.className = 'font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300';
+                cycleTimeEl.textContent = '6.5 días (cuello energético)';
+                millenniaEl.textContent = `~${Math.round(finalIQ * 12).toLocaleString('es-ES')} años / semana`;
+            } else {
+                statusEl.textContent = 'CRECIMIENTO SUB-CRÍTICO';
+                statusEl.className = 'font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300';
+                cycleTimeEl.textContent = '4 meses (supervisión humana)';
+                millenniaEl.textContent = 'Progreso convencional';
+            }
+        }
+
+        function applyPreset(type) {
+            if (type === 'lineal') {
+                document.getElementById('slider-init').value = 0.8;
+                document.getElementById('slider-rate').value = 10;
+                document.getElementById('slider-limit').value = 70;
+            } else if (type === 'cuello') {
+                document.getElementById('slider-init').value = 1.4;
+                document.getElementById('slider-rate').value = 42;
+                document.getElementById('slider-limit').value = 60;
+            } else if (type === 'singularidad') {
+                document.getElementById('slider-init').value = 1.5;
+                document.getElementById('slider-rate').value = 48;
+                document.getElementById('slider-limit').value = 10;
+            }
+            updateSimulator();
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. LÍNEA DE TIEMPO INTERACTIVA (1957–2045)
+        // ---------------------------------------------------------------------
+        const timelineMilestones = [
+            {
+                year: '1957–1958',
+                shortTitle: 'Von Neumann & Ulam',
+                authors: 'John von Neumann y Stanislaw Ulam',
+                work: 'Tribute to John von Neumann (Bulletin of the American Mathematical Society, 1958)',
+                tag: 'Origen del Término',
+                color: 'cyan',
+                summary: 'Primer registro histórico del término «singularidad» aplicado al progreso tecnológico acelerado. Stanislaw Ulam documentó las conversaciones con John von Neumann sobre cómo la aceleración constante de la tecnología y los cambios en el modo de vida humano parecían aproximarse a «un punto esencial en la historia de la raza humana más allá del cual los asuntos humanos, tal como los conocemos, no podrían continuar».',
+                impact: 'Estableció la intuición matemática de que una curva de innovación acelerada conduce inevitablemente a una discontinuidad histórica.'
+            },
+            {
+                year: '1966',
+                shortTitle: 'Irving John Good',
+                authors: 'Irving John Good (Estadístico británico)',
+                work: 'Speculations Concerning the First Ultraintelligent Machine (Advances in Computers, Vol. 6)',
+                tag: 'Explosión de Inteligencia',
+                color: 'emerald',
+                summary: 'Formuló la célebre hipótesis de la «explosión de inteligencia». Good argumentó que dado que el diseño de máquinas es una actividad intelectual, la primera máquina ultrainteligente capaz de superar todas las actividades intelectuales humanas podría diseñar máquinas aún mejores, desencadenando una reacción en cadena donde la inteligencia humana quedaría muy atrás.',
+                impact: 'Identificó el mecanismo exacto de la Singularidad: la automejora recursiva en el diseño de sistemas inteligentes.'
+            },
+            {
+                year: '1993',
+                shortTitle: 'Vernor Vinge',
+                authors: 'Vernor Vinge (Matemático y escritor)',
+                work: 'The Coming Technological Singularity: How to Survive in the Post-Human Era (Simposio VISION-21, NASA)',
+                tag: 'Popularización & Ventana',
+                color: 'violet',
+                summary: 'Popularizó definitivamente el concepto en la comunidad científica y tecnológica. Introdujo la analogía con las singularidades gravitacionales de la física relativista para explicar nuestra incapacidad de predecir el mundo post-Singularidad y situó su posible ocurrencia en la ventana temporal comprendida entre los años 2005 y 2030.',
+                impact: 'Consolidó el marco conceptual moderno y advirtió sobre el fin de la era humana tradicional.'
+            },
+            {
+                year: '2005 & 2024',
+                shortTitle: 'Ray Kurzweil',
+                authors: 'Ray Kurzweil (Inventor y futurista)',
+                work: 'The Singularity Is Near (2005) y The Singularity Is Nearer (2024)',
+                tag: 'Rendimientos Acelerados',
+                color: 'cyan',
+                summary: 'Propuso la Ley de los Rendimientos Acelerados, sosteniendo que la tasa de cambio evolutivo y tecnológico aumenta exponencialmente. Proyectó el alcance de la Inteligencia Artificial General (AGI) a nivel humano para el año 2029 y la fusión biológico-digital propia de la Singularidad Tecnológica hacia el año 2045.',
+                impact: 'Dotó a la teoría de proyecciones cuantitativas basadas en curvas históricas de capacidad de cómputo.'
+            },
+            {
+                year: '2014',
+                shortTitle: 'Nick Bostrom',
+                authors: 'Nick Bostrom (Filósofo, Universidad de Oxford)',
+                work: 'Superintelligence: Paths, Dangers, Strategies (Oxford University Press)',
+                tag: 'Alineación y Riesgos',
+                color: 'violet',
+                summary: 'Sistematizó el análisis académico riguroso sobre las posibles rutas hacia la Superinteligencia Artificial (ASI), definiéndola como un intelecto que supera ampliamente el rendimiento cognitivo humano en prácticamente todos los dominios, incluyendo creatividad científica, sabiduría general y habilidades sociales. Analizó a fondo el problema de la alineación de valores y los riesgos existenciales.',
+                impact: 'Transformó la seguridad de la IA y la alineación ética en disciplinas académicas prioritarias.'
+            },
+            {
+                year: 'Nov 2026',
+                shortTitle: 'Elon Musk & Debate Actual',
+                authors: 'Elon Musk (xAI) vs. Comunidad Científica (R. Yampolskiy)',
+                work: 'Declaraciones en X y análisis de Pollock (2026) / ArtiLearn (2026)',
+                tag: 'Controversia Contemporánea',
+                color: 'amber',
+                summary: 'A finales de noviembre de 2026, Elon Musk afirmó en X que «la superinteligencia inequívoca ha llegado. Bienvenidos a la Singularidad» tras informes sobre modelos avanzados que asistieron en propuestas para la Hipótesis de Riemann, conjeturas de Paul Erdős y generación automatizada de código. Sin embargo, científicos como Roman Yampolskiy refutaron esta afirmación señalando que «el progreso rápido en sí mismo no es la singularidad».',
+                impact: 'Reavivó la frontera entre la IA estrecha avanzada y una verdadera autonomía recursiva sin cuellos de botella.'
+            }
+        ];
+
+        function initTimeline() {
+            const container = document.getElementById('timeline-nodes');
+            container.innerHTML = timelineMilestones.map((item, idx) => `
+                <button onclick="selectTimeline(${idx})" id="t-node-${idx}" class="t-node text-left p-3.5 rounded-xl border transition-all ${idx === 0 ? 'bg-cyan-500/20 border-cyan-400 shadow-lg shadow-cyan-500/15' : 'bg-space-900/90 border-slate-800 hover:border-slate-600'}">
+                    <div class="text-xs font-mono font-bold ${idx === 0 ? 'text-cyan-300' : 'text-slate-400'}">${item.year}</div>
+                    <div class="text-xs sm:text-sm font-bold text-white mt-0.5 truncate">${item.shortTitle}</div>
+                </button>
+            `).join('');
+
+            selectTimeline(0);
+        }
+
+        function selectTimeline(index) {
+            const item = timelineMilestones[index];
+            document.querySelectorAll('.t-node').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = 't-node text-left p-3.5 rounded-xl border transition-all bg-cyan-500/20 border-cyan-400 shadow-lg shadow-cyan-500/15';
+                    btn.querySelector('div:first-child').className = 'text-xs font-mono font-bold text-cyan-300';
+                } else {
+                    btn.className = 't-node text-left p-3.5 rounded-xl border transition-all bg-space-900/90 border-slate-800 hover:border-slate-600';
+                    btn.querySelector('div:first-child').className = 'text-xs font-mono font-bold text-slate-400';
+                }
+            });
+
+            const detailCard = document.getElementById('timeline-detail-card');
+            detailCard.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono font-bold text-sm">
+                            ${item.year}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300 font-mono text-xs">
+                            ${item.tag}
+                        </span>
+                    </div>
+                    <span class="text-xs font-mono text-slate-400">Hito ${index + 1} de ${timelineMilestones.length}</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white mb-1">${item.authors}</h3>
+                <p class="text-xs sm:text-sm font-mono text-cyan-400 mb-4">${item.work}</p>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+                    ${item.summary}
+                </p>
+                <div class="p-4 rounded-xl bg-space-950/90 border border-slate-800 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                    <div class="text-xs sm:text-sm text-slate-300">
+                        <strong class="text-emerald-300">Relevancia en la Teoría:</strong> ${item.impact}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. TAXONOMÍA INTERACTIVA (ANI, AGI, ASI)
+        // ---------------------------------------------------------------------
+        const taxoDetails = {
+            ani: {
+                title: 'Diagnóstico Actual: Inteligencia Artificial Estrecha (ANI)',
+                badge: 'Consenso Científico Mayoritario en 2026',
+                badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
+                description: 'Según la mayoría de los investigadores en seguridad de la IA, los sistemas actuales —incluidos los modelos de lenguaje de frontera que asisten en matemáticas y generación de código— siguen perteneciendo a formas altamente sofisticadas de ANI o pre-AGI, ya que dependen de supervisión humana, carecen de comprensión causal unificada del mundo y aún presentan alucinaciones lógicas.'
+            },
+            agi: {
+                title: 'El Punto de Inflexión: Inteligencia Artificial General (AGI)',
+                badge: 'Proyección Kurzweil: 2029',
+                badgeClass: 'bg-violet-500/20 text-violet-300 border-violet-500/30',
+                description: 'La AGI representa la paridad cognitiva con el ser humano en flexibilidad, razonamiento autónomo y transferencia de aprendizaje entre dominios dispares. Su relevancia radica en que una AGI capaz de dominar la ingeniería de software y arquitectura de hardware constituye el requisito previo para iniciar la automejora recursiva.'
+            },
+            asi: {
+                title: 'Más Allá de la Singularidad: Superinteligencia Artificial (ASI)',
+                badge: 'Proyección Kurzweil: 2045 • Postura Musk: Nov 2026',
+                badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                description: 'Definida por Nick Bostrom (2014) como un intelecto que supera abrumadoramente a toda la humanidad combinada en creatividad científica, estrategia y resolución de problemas. Operaría a velocidades electrónicas millones de veces superiores a la sinapsis biológica, comprimiendo milenios de avance intelectual en días o semanas.'
+            }
+        };
+
+        function selectTaxoLevel(level) {
+            ['ani', 'agi', 'asi'].forEach(key => {
+                const card = document.getElementById(`card-${key}`);
+                const btn = document.getElementById(`btn-taxo-${key}`);
+                if (key === level) {
+                    card.classList.remove('border', 'border-slate-800');
+                    card.classList.add('border-2', key === 'ani' ? 'border-cyan-500/70' : key === 'agi' ? 'border-violet-500/70' : 'border-emerald-500/70');
+                    btn.className = 'taxo-filter px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+                } else {
+                    card.classList.remove('border-2', 'border-cyan-500/70', 'border-violet-500/70', 'border-emerald-500/70');
+                    card.classList.add('border', 'border-slate-800');
+                    btn.className = 'taxo-filter px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white';
+                }
+            });
+
+            const info = taxoDetails[level];
+            document.getElementById('taxo-deep-dive').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                    <h4 class="text-base sm:text-lg font-bold text-white">${info.title}</h4>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono border self-start ${info.badgeClass}">${info.badge}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${info.description}</p>
+            `;
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. FILTRO DE VISTA EN ARENA DEL DEBATE
+        // ---------------------------------------------------------------------
+        function setDebateView(mode) {
+            document.querySelectorAll('.debate-view-btn').forEach(btn => {
+                btn.className = 'debate-view-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700';
+            });
+            const activeBtn = document.getElementById(`view-${mode}`);
+            activeBtn.className = 'debate-view-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-violet-500/25 text-violet-200 border border-violet-500/40';
+
+            document.querySelectorAll('.debate-grid').forEach(grid => {
+                const favor = grid.querySelector('.col-favor');
+                const contra = grid.querySelector('.col-contra');
+                if (mode === 'ambos') {
+                    grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 debate-grid';
+                    favor.classList.remove('hidden');
+                    contra.classList.remove('hidden');
+                } else if (mode === 'favor') {
+                    grid.className = 'grid grid-cols-1 gap-4 debate-grid';
+                    favor.classList.remove('hidden');
+                    contra.classList.add('hidden');
+                } else {
+                    grid.className = 'grid grid-cols-1 gap-4 debate-grid';
+                    favor.classList.add('hidden');
+                    contra.classList.remove('hidden');
+                }
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. CUESTIONARIO DE AUTOEVALUACIÓN (5 PREGUNTAS DEL INFORME)
+        // ---------------------------------------------------------------------
+        const quizQuestions = [
+            {
+                q: '1. ¿Qué matemático y escritor popularizó el término «Singularidad Tecnológica» en 1993 durante el simposio VISION-21 de la NASA, comparándola con una singularidad gravitacional?',
+                options: [
+                    'Irving John Good',
+                    'Vernor Vinge',
+                    'Ray Kurzweil',
+                    'Roman Yampolskiy'
+                ],
+                correct: 1,
+                explanation: 'Vernor Vinge publicó en 1993 "The Coming Technological Singularity" en el simposio VISION-21 de la NASA, estableciendo la analogía con las singularidades gravitacionales de la física relativista.'
+            },
+            {
+                q: '2. ¿Qué concepto formuló el estadístico británico Irving John Good en 1966 al analizar una máquina ultrainteligente capaz de diseñar máquinas aún mejores?',
+                options: [
+                    'La Ley de los Rendimientos Acelerados',
+                    'El Problema de la Alineación',
+                    'La hipótesis de la «explosión de inteligencia»',
+                    'La Inteligencia Artificial Estrecha (ANI)'
+                ],
+                correct: 2,
+                explanation: 'En 1966, Irving John Good formuló la hipótesis de la «explosión de inteligencia», explicando que una máquina ultrainteligente desencadenaría una cascada de automejora que dejaría muy atrás la inteligencia humana.'
+            },
+            {
+                q: '3. Según las obras de Ray Kurzweil (2005 y 2024), ¿en qué años proyectó respectivamente el alcance de la AGI y la fusión biológico-digital propia de la Singularidad?',
+                options: [
+                    'AGI en 2026 y Singularidad en 2030',
+                    'AGI en 2029 y Singularidad en 2045',
+                    'AGI en 2014 y Singularidad en 2029',
+                    'AGI en 2035 y Singularidad en 2050'
+                ],
+                correct: 1,
+                explanation: 'Bajo su Ley de los Rendimientos Acelerados, Ray Kurzweil proyectó la Inteligencia Artificial General (AGI) para el año 2029 y la Singularidad hacia el año 2045.'
+            },
+            {
+                q: '4. ¿Qué evento científico motivó en noviembre de 2026 que Elon Musk declarara en X que «la superinteligencia inequívoca ha llegado»?',
+                options: [
+                    'La creación del primer reactor de fusión controlado por IA',
+                    'Informes sobre modelos avanzados que asistieron en propuestas para la Hipótesis de Riemann y conjeturas de Paul Erdős',
+                    'La desconexión autónoma de todos los centros de datos globales',
+                    'La aprobación de un tratado internacional sobre ASI'
+                ],
+                correct: 1,
+                explanation: 'Las declaraciones de Musk a finales de noviembre de 2026 se produjeron tras informes sobre modelos que asistieron en propuestas de demostración para la Hipótesis de Riemann, conjeturas de Paul Erdős y generación automatizada de código.'
+            },
+            {
+                q: '5. ¿Cuál es una de las principales objeciones científicas señaladas por investigadores como Roman Yampolskiy frente a la idea de que ya estamos en la Singularidad?',
+                options: [
+                    'Que las computadoras cuánticas aún no existen comercialmente',
+                    'Que los modelos actuales carecen de autonomía recursiva plena, sufren alucinaciones lógicas y enfrentan cuellos de botella físicos y energéticos',
+                    'Que la Ley de Moore se detuvo en el año 2005',
+                    'Que la IA estrecha (ANI) no puede procesar lenguaje natural'
+                ],
+                correct: 1,
+                explanation: 'La comunidad científica subraya que «el progreso rápido en sí mismo no es la singularidad»: los modelos dependen de energía, hardware e intervención humana, y aún requieren verificación por errores lógicos.'
+            }
+        ];
+
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5" id="q-block-${qIdx}">
+                    <p class="font-semibold text-white text-sm sm:text-base mb-4">${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.options.map((opt, optIdx) => `
+                            <button onclick="answerQuestion(${qIdx}, ${optIdx})" id="q-${qIdx}-opt-${optIdx}" class="text-left p-3.5 rounded-xl border border-slate-700/80 bg-space-950/70 hover:border-cyan-500/50 text-xs sm:text-sm text-slate-300 transition flex items-start gap-2.5">
+                                <span class="font-mono font-bold text-cyan-400 shrink-0">${String.fromCharCode(65 + optIdx)}.</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function answerQuestion(qIdx, optIdx) {
+            if (userAnswers[qIdx] !== undefined) return; // Evitar cambiar respuesta
+            userAnswers[qIdx] = optIdx;
+
+            const question = quizQuestions[qIdx];
+            const isCorrect = optIdx === question.correct;
+
+            // Estilizar botones
+            question.options.forEach((_, idx) => {
+                const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-cyan-500/50');
+                if (idx === question.correct) {
+                    btn.className = 'text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-950/40 text-xs sm:text-sm text-emerald-200 flex items-start gap-2.5';
+                } else if (idx === optIdx && !isCorrect) {
+                    btn.className = 'text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-950/40 text-xs sm:text-sm text-rose-200 flex items-start gap-2.5';
+                } else {
+                    btn.className = 'text-left p-3.5 rounded-xl border border-slate-800 bg-space-950/40 text-xs sm:text-sm text-slate-500 flex items-start gap-2.5 opacity-60';
+                }
+            });
+
+            // Mostrar retroalimentación
+            const fb = document.getElementById(`q-feedback-${qIdx}`);
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-950/30 border border-emerald-500/30 text-emerald-200';
+                fb.innerHTML = `<strong>¡Correcto!</strong> ${question.explanation}`;
+            } else {
+                fb.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-950/30 border border-rose-500/30 text-rose-200';
+                fb.innerHTML = `<strong>Respuesta incorrecta.</strong> ${question.explanation}`;
+            }
+
+            // Actualizar progreso
+            const answeredCount = Object.keys(userAnswers).length;
+            document.getElementById('quiz-progress-badge').textContent = `Respondidas: ${answeredCount} / ${quizQuestions.length}`;
+
+            if (answeredCount === quizQuestions.length) {
+                showFinalScore();
+            }
+        }
+
+        function showFinalScore() {
+            let score = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) score++;
+            });
+
+            const box = document.getElementById('quiz-result-box');
+            const title = document.getElementById('quiz-score-title');
+            const desc = document.getElementById('quiz-score-desc');
+
+            box.classList.remove('hidden');
+            title.textContent = `Puntuación Final: ${score} de ${quizQuestions.length} (${Math.round((score / quizQuestions.length) * 100)}%)`;
+            
+            if (score === 5) {
+                desc.textContent = 'Dominio sobresaliente. Has comprendido con precisión los fundamentos históricos, taxonómicos y el debate científico actual sobre la Singularidad Tecnológica.';
+            } else if (score >= 3) {
+                desc.textContent = 'Buen desempeño. Manejas los conceptos esenciales del informe; puedes revisar las secciones anteriores para afianzar los detalles específicos.';
+            } else {
+                desc.textContent = 'Te recomendamos explorar nuevamente la Línea de Tiempo y la Arena del Debate de Noviembre de 2026 antes de repetir el cuestionario.';
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('quiz-progress-badge').textContent = `Respondidas: 0 / ${quizQuestions.length}`;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            renderQuiz();
+        }
+
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            initSimulator();
+            initTimeline();
+            selectTaxoLevel('ani');
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
